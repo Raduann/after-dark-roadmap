@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hakutaku After Dark — Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0d0b1e;
+    --bg2: #13102a;
+    --purple-deep: #1a1535;
+    --purple-mid: #2d2060;
+    --purple-bright: #6b4fbb;
+    --orange: #e8632a;
+    --orange-light: #f5874a;
+    --amber: #f0a830;
+    --amber-glow: #ffd580;
+    --teal: #3dd6c0;
+    --green: #4ade80;
+    --text: #f0eaff;
+    --text-muted: #9b8ec4;
+    --card-bg: rgba(45, 32, 96, 0.4);
+    --border: rgba(107, 79, 187, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 8%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 75%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 95%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 90%, rgba(255,255,255,0.6) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(107, 79, 187, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── WHITE LABEL TOOLBAR ── */
+  .toolbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .toolbar-btn {
+    background: rgba(13, 11, 30, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .toolbar-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+  .toolbar-btn.active {
+    border-color: var(--orange);
+    color: var(--orange);
+    background: rgba(232, 99, 42, 0.1);
+  }
+
+  /* ── EDIT MODE OVERLAY ── */
+  [contenteditable="true"] {
+    outline: 1px dashed rgba(232, 99, 42, 0.5);
+    border-radius: 4px;
+    padding: 2px 4px;
+    cursor: text;
+  }
+  [contenteditable="true"]:focus {
+    outline: 1px solid var(--orange);
+    background: rgba(232, 99, 42, 0.05);
+  }
+
+  /* ── PROGRESS RING ── */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 56px;
+    justify-content: center;
+  }
+
+  .progress-bar-outer {
+    flex: 1;
+    max-width: 400px;
+    height: 6px;
+    background: rgba(107, 79, 187, 0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--amber));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--amber);
+    min-width: 50px;
+    text-align: right;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--amber-glow) 0%, var(--orange-light) 40%, var(--purple-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .moon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 20px rgba(240, 168, 48, 0.5));
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    color: var(--text-muted);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-now    { background: var(--orange);  box-shadow: 0 0 8px var(--orange); }
+  .dot-next   { background: var(--purple-bright); box-shadow: 0 0 8px var(--purple-bright); }
+  .dot-future { background: var(--text-muted); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--orange) 0%, var(--purple-bright) 40%, var(--purple-mid) 70%, transparent 100%);
+  }
+
+  .phase {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .phase-dot-wrap {
+    flex-shrink: 0;
+    width: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .phase-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    position: relative;
+    z-index: 2;
+    background: var(--bg);
+  }
+
+  .phase-dot.active { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 16px rgba(232,99,42,0.5); }
+  .phase-dot.soon   { border-color: var(--purple-bright); color: var(--purple-bright); box-shadow: 0 0 12px rgba(107,79,187,0.4); }
+  .phase-dot.later  { border-color: var(--text-muted); color: var(--text-muted); }
+
+  .phase-content { flex: 1; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .phase-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .tag-active { background: rgba(232,99,42,0.15); color: var(--orange); border: 1px solid rgba(232,99,42,0.3); }
+  .tag-soon   { background: rgba(107,79,187,0.15); color: var(--purple-bright); border: 1px solid rgba(107,79,187,0.3); }
+  .tag-future { background: rgba(155,142,196,0.1); color: var(--text-muted); border: 1px solid rgba(155,142,196,0.2); }
+
+  .phase-timeline-label { font-size: 12px; color: var(--text-muted); font-family: 'Space Mono', monospace; }
+
+  .phase-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .phase-desc  { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+
+  /* ── PHASE PROGRESS ── */
+  .phase-progress {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .phase-progress-bar {
+    flex: 1;
+    max-width: 120px;
+    height: 3px;
+    background: rgba(107,79,187,0.2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .phase-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--amber));
+    border-radius: 99px;
+    transition: width 0.4s;
+  }
+
+  /* ── TASKS ── */
+  .tasks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  /* ── CHECKBOX TASK ── */
+  .task {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s, transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+  .task:hover { border-color: rgba(107,79,187,0.6); transform: translateY(-2px); }
+  .task.done {
+    opacity: 0.5;
+    border-color: rgba(74, 222, 128, 0.2);
+  }
+  .task.done .task-title { text-decoration: line-through; color: var(--text-muted); }
+
+  .task-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .custom-checkbox {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .task.done .custom-checkbox {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checkmark {
+    display: none;
+    font-size: 11px;
+    color: #0d0b1e;
+    font-weight: 700;
+  }
+  .task.done .checkmark { display: block; }
+
+  .task-body { flex: 1; }
+
+  .task-icon { font-size: 18px; margin-bottom: 6px; display: block; }
+  .task-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+  .task-detail { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── ADD TASK BUTTON ── */
+  .add-task-btn {
+    background: transparent;
+    border: 1px dashed rgba(107,79,187,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .add-task-btn:hover {
+    border-color: var(--purple-bright);
+    color: var(--text);
+    background: rgba(107,79,187,0.08);
+  }
+
+  .add-task-form {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--orange);
+    border-radius: 10px;
+    padding: 14px 16px;
+    backdrop-filter: blur(8px);
+  }
+  .add-task-form.open { display: block; }
+
+  .add-task-form input,
+  .add-task-form textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    outline: none;
+    resize: none;
+  }
+  .add-task-form input:focus,
+  .add-task-form textarea:focus {
+    border-color: var(--purple-bright);
+  }
+  .add-task-form input::placeholder,
+  .add-task-form textarea::placeholder { color: var(--text-muted); }
+
+  .form-btns { display: flex; gap: 8px; }
+
+  .btn-save {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-save:hover { opacity: 0.85; }
+
+  .btn-cancel {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { color: var(--text); border-color: var(--text-muted); }
+
+  /* ── DELIVERABLE ── */
+  .deliverable {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(61,214,192,0.1);
+    border: 1px solid rgba(61,214,192,0.25);
+    color: var(--teal);
+  }
+
+  /* ── SERIES SECTION ── */
+  .series-section { margin-top: 72px; margin-bottom: 56px; }
+
+  .section-title {
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  .series-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .series-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .series-card:hover { border-color: rgba(107,79,187,0.5); transform: translateY(-2px); }
+  .series-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    transform: translate(30px, -30px);
+    opacity: 0.15;
+  }
+  .series-card.s1::before { background: var(--orange); }
+  .series-card.s2::before { background: var(--purple-bright); }
+  .series-card.s3::before { background: var(--teal); }
+  .series-card.s4::before { background: var(--amber); }
+
+  .series-emoji  { font-size: 28px; margin-bottom: 12px; display: block; }
+  .series-name   { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .series-tagline{ font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+  .series-freq   { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--amber); letter-spacing: 0.1em; }
+
+  /* ── KPI ── */
+  .kpi-section {
+    margin-top: 56px;
+    padding: 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .kpi-item { text-align: center; }
+  .kpi-value {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    background: linear-gradient(135deg, var(--amber-glow), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+  /* ── GLOW DIVIDER ── */
+  .glow-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple-bright), transparent);
+    margin: 48px 0;
+    opacity: 0.4;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 64px;
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: rgba(13,11,30,0.95);
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    z-index: 999;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <button class="toolbar-btn" id="editToggle" onclick="toggleEditMode()">✏️ Editar textos</button>
+  <button class="toolbar-btn" onclick="resetAll()">↺ Limpar checks</button>
+  <button class="toolbar-btn" onclick="exportStatus()">📋 Copiar status</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="moon">🌙</span>
+    <p class="header-eyebrow" id="eyebrow">Hakutaku · Projeto Interno</p>
+    <h1 id="main-title">After Dark<br>Roadmap</h1>
+    <p class="header-sub" id="main-sub">Reddit de IA — qualquer um posta, comenta e debate. Quem mais interagir ganha um mês de Claude Code de graça. Visual novo, feito com Claude.</p>
+  </div>
+
+  <!-- Global Progress -->
+  <div class="progress-wrap">
+    <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted)">PROGRESSO GERAL</span>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="global-bar" style="width:0%"></div>
+    </div>
+    <span class="progress-label" id="global-label">0%</span>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="dot dot-now"></div> Agora</div>
+    <div class="legend-item"><div class="dot dot-next"></div> Em breve</div>
+    <div class="legend-item"><div class="dot dot-future"></div> Futuro</div>
+  </div>
+
+  <!-- ════════════════ TIMELINE ════════════════ -->
+  <div class="timeline">
+
+    <!-- PHASE 1 -->
+    <div class="phase">
+      <div class="phase-dot-wrap"><div class="phase-dot active">01</div></div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-tag tag-active">Agora</span>
+          <span class="phase-timeline-label">Mar 2026 · ~2 semanas</span>
+        </div>
+        <div class="phase-title">⚡ Fundação Editorial</div>
+        <p class="phase-desc">Definir a identidade do blog antes de publicar qualquer coisa. Tom de voz, regras do jogo, o que a After Dark vai ser — e o que jamais vai ser.</p>
+        <div class="phase-progress">
+          <span class="phase-progress-count" data-phase="1">0/4</span>
+          <div class="phase-progress-bar"><div class="phase-progress-fill" id="phase-bar-1" style="width:0%"></div></div>
+        </div>
+        <div class="tasks" id="tasks-1">
+          <div class="task" onclick="toggleTask(this)" data-id="1-1">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🎙️</span>
+                <div class="task-title">Tom de voz</div>
+                <div class="task-detail">Definir a voz da After Dark: despojado, inteligente, sem mimimi de tech bro</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="1-2">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">📚</span>
+                <div class="task-title">Estrutura das séries</div>
+                <div class="task-detail">Nomear e definir cada série recorrente do blog</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="1-3">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🎨</span>
+                <div class="task-title">Identidade visual</div>
+                <div class="task-detail">Usar as artes já criadas como base da linguagem visual do blog</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="1-4">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">📋</span>
+                <div class="task-title">Guia editorial v1</div>
+                <div class="task-detail">1 página com as regras de como escrever pra After Dark</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="add-task-wrap" style="margin-top:10px" data-phase="1"></div>
+        <div class="deliverable">📄 Guia editorial v1</div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase">
+      <div class="phase-dot-wrap"><div class="phase-dot active">02</div></div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-tag tag-active">Agora</span>
+          <span class="phase-timeline-label">Mar–Abr 2026 · ~3 semanas</span>
+        </div>
+        <div class="phase-title">🔥 Batch de Lançamento</div>
+        <p class="phase-desc">Escrever os primeiros textos antes de lançar. Nunca lançar um blog com 1 post — o leitor precisa encontrar algo pra beber junto.</p>
+        <div class="phase-progress">
+          <span class="phase-progress-count" data-phase="2">0/4</span>
+          <div class="phase-progress-bar"><div class="phase-progress-fill" id="phase-bar-2" style="width:0%"></div></div>
+        </div>
+        <div class="tasks" id="tasks-2">
+          <div class="task" onclick="toggleTask(this)" data-id="2-1">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">📜</span>
+                <div class="task-title">Post #0 — Manifesto</div>
+                <div class="task-detail">O que é a After Dark, por que existe e o que vai rolar aqui</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="2-2">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🤖</span>
+                <div class="task-title">Post #1 — Hot take de IA</div>
+                <div class="task-detail">Primeira opinião polêmica sobre o momento atual da IA</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="2-3">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🌍</span>
+                <div class="task-title">Post #2 — Visão de futuro</div>
+                <div class="task-detail">Como a Hakutaku enxerga os próximos 2 anos de IA</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="2-4">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">😂</span>
+                <div class="task-title">Post #3 — Besteira séria</div>
+                <div class="task-detail">Um texto leve que mistura humor com uma observação real</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="add-task-wrap" style="margin-top:10px" data-phase="2"></div>
+        <div class="deliverable">✍️ 4 posts prontos pra publicar</div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase">
+      <div class="phase-dot-wrap"><div class="phase-dot soon">03</div></div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-tag tag-soon">Em breve</span>
+          <span class="phase-timeline-label">Abr 2026</span>
+        </div>
+        <div class="phase-title">🚀 Lançamento</div>
+        <p class="phase-desc">Publicar e fazer barulho. Não precisa de hype demais — só precisa chegar nas pessoas certas e seed a comunidade com os primeiros membros ativos.</p>
+        <div class="phase-progress">
+          <span class="phase-progress-count" data-phase="3">0/4</span>
+          <div class="phase-progress-bar"><div class="phase-progress-fill" id="phase-bar-3" style="width:0%"></div></div>
+        </div>
+        <div class="tasks" id="tasks-3">
+          <div class="task" onclick="toggleTask(this)" data-id="3-1">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🌐</span>
+                <div class="task-title">Setup no site</div>
+                <div class="task-detail">Criar a seção After Dark no hakutaku.ai com a identidade certa</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="3-2">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🏆</span>
+                <div class="task-title">Sistema de gamificação</div>
+                <div class="task-detail">Regras claras do prêmio: como pontuar, como vencer o mês de Claude Code</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="3-3">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">📣</span>
+                <div class="task-title">Distribuição seed</div>
+                <div class="task-detail">LinkedIn + perfil Hakutaku + comunidades de IA no BR</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="3-4">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🔔</span>
+                <div class="task-title">Captura de emails</div>
+                <div class="task-detail">Newsletter básica ativa desde o dia 1 — mesmo que simples</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="add-task-wrap" style="margin-top:10px" data-phase="3"></div>
+        <div class="deliverable">🎉 Blog ao vivo com comunidade ativa</div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase">
+      <div class="phase-dot-wrap"><div class="phase-dot soon">04</div></div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-tag tag-soon">Em breve</span>
+          <span class="phase-timeline-label">Mai–Jul 2026</span>
+        </div>
+        <div class="phase-title">📅 Cadência e Comunidade</div>
+        <p class="phase-desc">Ritmo sustentável de publicação + engajamento ativo da comunidade. Consistência bate viralização toda vez.</p>
+        <div class="phase-progress">
+          <span class="phase-progress-count" data-phase="4">0/3</span>
+          <div class="phase-progress-bar"><div class="phase-progress-fill" id="phase-bar-4" style="width:0%"></div></div>
+        </div>
+        <div class="tasks" id="tasks-4">
+          <div class="task" onclick="toggleTask(this)" data-id="4-1">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">📆</span>
+                <div class="task-title">Calendário editorial</div>
+                <div class="task-detail">Plano trimestral com temas e datas definidas</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="4-2">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">👥</span>
+                <div class="task-title">Outros autores</div>
+                <div class="task-detail">Trazer o time pra escrever — a voz não precisa ser só do Radu</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="4-3">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">📊</span>
+                <div class="task-title">Métricas de comunidade</div>
+                <div class="task-detail">Dashboard simples: posts, comentários, usuário mais ativo do mês</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="add-task-wrap" style="margin-top:10px" data-phase="4"></div>
+        <div class="deliverable">🗓️ 2x/mês de forma consistente</div>
+      </div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase">
+      <div class="phase-dot-wrap"><div class="phase-dot later">05</div></div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-tag tag-future">Futuro</span>
+          <span class="phase-timeline-label">Ago 2026+</span>
+        </div>
+        <div class="phase-title">🌙 After Dark 2.0</div>
+        <p class="phase-desc">Quando o blog tiver audiência e ritmo, expandir o formato.</p>
+        <div class="phase-progress">
+          <span class="phase-progress-count" data-phase="5">0/3</span>
+          <div class="phase-progress-bar"><div class="phase-progress-fill" id="phase-bar-5" style="width:0%"></div></div>
+        </div>
+        <div class="tasks" id="tasks-5">
+          <div class="task" onclick="toggleTask(this)" data-id="5-1">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🎧</span>
+                <div class="task-title">Versão áudio / podcast</div>
+                <div class="task-detail">Transformar os melhores textos em episódios curtos</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="5-2">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">🤝</span>
+                <div class="task-title">Convidados externos</div>
+                <div class="task-detail">Clientes, pesquisadores, gente que faz IA no BR</div>
+              </div>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)" data-id="5-3">
+            <div class="task-checkbox-row">
+              <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+              <div class="task-body">
+                <span class="task-icon">💌</span>
+                <div class="task-title">Newsletter dedicada</div>
+                <div class="task-detail">Se a lista crescer, newsletter com curadoria própria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="add-task-wrap" style="margin-top:10px" data-phase="5"></div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <div class="glow-divider"></div>
+
+  <!-- Series -->
+  <div class="series-section">
+    <div class="section-title">Séries do Blog</div>
+    <div class="series-grid">
+      <div class="series-card s1">
+        <span class="series-emoji">🔥</span>
+        <div class="series-name">Hot Takes</div>
+        <div class="series-tagline">Opiniões sem papas na língua sobre o que tá acontecendo no mundo de IA. Pode estar errado, mas vai ser sincero.</div>
+        <div class="series-freq">↻ 2x / mês</div>
+      </div>
+      <div class="series-card s2">
+        <span class="series-emoji">🌌</span>
+        <div class="series-name">Futuros Possíveis</div>
+        <div class="series-tagline">Exercícios de especulação. Como vai ser daqui a 5 anos? E daqui a 20? Sem proibição de errar feio.</div>
+        <div class="series-freq">↻ 1x / mês</div>
+      </div>
+      <div class="series-card s3">
+        <span class="series-emoji">🧠</span>
+        <div class="series-name">Hakutaku Pensa</div>
+        <div class="series-tagline">Reflexões sobre gestão de conhecimento, memória organizacional e o que acontece quando empresas perdem o que sabem.</div>
+        <div class="series-freq">↻ 1x / mês</div>
+      </div>
+      <div class="series-card s4">
+        <span class="series-emoji">😂</span>
+        <div class="series-name">Besteira Séria</div>
+        <div class="series-tagline">Textos leves que parecem bobagem mas têm um ponto real no fundo. O mais difícil de escrever, o mais fácil de ler.</div>
+        <div class="series-freq">↻ quando der vontade</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-section">
+    <div class="section-title" style="margin-bottom:0">Metas de Ano 1</div>
+    <div class="kpi-grid">
+      <div class="kpi-item"><span class="kpi-value">20+</span><div class="kpi-label">posts publicados em 2026</div></div>
+      <div class="kpi-item"><span class="kpi-value">4</span><div class="kpi-label">séries ativas e consistentes</div></div>
+      <div class="kpi-item"><span class="kpi-value">500+</span><div class="kpi-label">leitores mensais até dez/26</div></div>
+      <div class="kpi-item"><span class="kpi-value">12</span><div class="kpi-label">prêmios Claude Code entregues</div></div>
+      <div class="kpi-item"><span class="kpi-value">1</span><div class="kpi-label">post que viralize de verdade</div></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span style="color:var(--orange)">Hakutaku After Dark</span> · São Paulo · 2026<br>
+    <span style="color:var(--text-muted);font-size:11px">onde o conhecimento fica acordado depois das 22h</span>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ── STATE ──
+  let state = JSON.parse(localStorage.getItem('had-roadmap') || '{}');
+  let editMode = false;
+  let customTaskCounter = 1000;
+
+  // ── INIT ──
+  document.addEventListener('DOMContentLoaded', () => {
+    restoreState();
+    renderAddButtons();
+    updateAllProgress();
+  });
+
+  // ── TOGGLE TASK ──
+  function toggleTask(el) {
+    if (editMode) return; // don't toggle in edit mode
+    el.classList.toggle('done');
+    const id = el.dataset.id;
+    state[id] = el.classList.contains('done');
+    saveState();
+    updateAllProgress();
+  }
+
+  // ── PROGRESS ──
+  function updateAllProgress() {
+    let totalAll = 0, doneAll = 0;
+
+    for (let p = 1; p <= 5; p++) {
+      const container = document.getElementById('tasks-' + p);
+      if (!container) continue;
+      const tasks = container.querySelectorAll('.task');
+      const total = tasks.length;
+      const done  = container.querySelectorAll('.task.done').length;
+      totalAll += total;
+      doneAll  += done;
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const bar = document.getElementById('phase-bar-' + p);
+      const lbl = document.querySelector('.phase-progress-count[data-phase="' + p + '"]');
+      if (bar) bar.style.width = pct + '%';
+      if (lbl) lbl.textContent = done + '/' + total;
+    }
+
+    const globalPct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+    document.getElementById('global-bar').style.width = globalPct + '%';
+    document.getElementById('global-label').textContent = globalPct + '%';
+  }
+
+  // ── SAVE / RESTORE ──
+  function saveState() {
+    localStorage.setItem('had-roadmap', JSON.stringify(state));
+  }
+
+  function restoreState() {
+    document.querySelectorAll('.task[data-id]').forEach(t => {
+      if (state[t.dataset.id]) t.classList.add('done');
+    });
+  }
+
+  function resetAll() {
+    if (!confirm('Limpar todos os checkboxes?')) return;
+    document.querySelectorAll('.task').forEach(t => t.classList.remove('done'));
+    state = {};
+    saveState();
+    updateAllProgress();
+    showToast('Checks limpos ✓');
+  }
+
+  // ── EDIT MODE ──
+  function toggleEditMode() {
+    editMode = !editMode;
+    const btn = document.getElementById('editToggle');
+    const targets = document.querySelectorAll('.phase-title, .phase-desc, .task-title, .task-detail, .series-name, .series-tagline, .kpi-label, .kpi-value, #eyebrow, #main-sub');
+
+    targets.forEach(el => {
+      el.contentEditable = editMode ? 'true' : 'false';
+    });
+
+    btn.classList.toggle('active', editMode);
+    btn.textContent = editMode ? '✅ Salvar edição' : '✏️ Editar textos';
+    showToast(editMode ? 'Modo edição ativo — clique em qualquer texto' : 'Edições salvas ✓');
+  }
+
+  // ── EXPORT STATUS ──
+  function exportStatus() {
+    const lines = ['HAKUTAKU AFTER DARK — STATUS DO ROADMAP', new Date().toLocaleDateString('pt-BR'), ''];
+    for (let p = 1; p <= 5; p++) {
+      const container = document.getElementById('tasks-' + p);
+      if (!container) continue;
+      const title = container.closest('.phase-content').querySelector('.phase-title').textContent;
+      lines.push('── ' + title);
+      container.querySelectorAll('.task').forEach(t => {
+        const done  = t.classList.contains('done');
+        const label = t.querySelector('.task-title').textContent;
+        lines.push('  ' + (done ? '[x]' : '[ ]') + ' ' + label);
+      });
+      lines.push('');
+    }
+    navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('Status copiado! ✓'));
+  }
+
+  // ── ADD TASK BUTTONS ──
+  function renderAddButtons() {
+    document.querySelectorAll('.add-task-wrap').forEach(wrap => {
+      const phase = wrap.dataset.phase;
+      wrap.innerHTML = `
+        <button class="add-task-btn" onclick="openAddForm('${phase}')">
+          <span style="font-size:16px">＋</span> Adicionar tarefa
+        </button>
+        <div class="add-task-form" id="add-form-${phase}">
+          <input type="text" id="add-title-${phase}" placeholder="Título da tarefa..." maxlength="60"/>
+          <textarea id="add-detail-${phase}" placeholder="Detalhe (opcional)..." rows="2"></textarea>
+          <div class="form-btns">
+            <button class="btn-save" onclick="saveNewTask('${phase}')">Adicionar</button>
+            <button class="btn-cancel" onclick="closeAddForm('${phase}')">Cancelar</button>
+          </div>
+        </div>`;
+    });
+  }
+
+  function openAddForm(phase) {
+    document.getElementById('add-form-' + phase).classList.add('open');
+    document.getElementById('add-title-' + phase).focus();
+  }
+
+  function closeAddForm(phase) {
+    const form = document.getElementById('add-form-' + phase);
+    form.classList.remove('open');
+    document.getElementById('add-title-' + phase).value = '';
+    document.getElementById('add-detail-' + phase).value = '';
+  }
+
+  function saveNewTask(phase) {
+    const title  = document.getElementById('add-title-' + phase).value.trim();
+    if (!title) { showToast('Coloca um título!'); return; }
+    const detail = document.getElementById('add-detail-' + phase).value.trim();
+    const id     = 'custom-' + (++customTaskCounter);
+
+    const task = document.createElement('div');
+    task.className = 'task';
+    task.dataset.id = id;
+    task.setAttribute('onclick', 'toggleTask(this)');
+    task.innerHTML = `
+      <div class="task-checkbox-row">
+        <div class="custom-checkbox"><span class="checkmark">✓</span></div>
+        <div class="task-body">
+          <span class="task-icon">📌</span>
+          <div class="task-title">${title}</div>
+          ${detail ? '<div class="task-detail">' + detail + '</div>' : ''}
+        </div>
+      </div>`;
+
+    document.getElementById('tasks-' + phase).appendChild(task);
+    closeAddForm(phase);
+    updateAllProgress();
+    showToast('Tarefa adicionada ✓');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
